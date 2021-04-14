@@ -1,6 +1,6 @@
-### The following process worked for me: 
+### The following process has been used successfully on multiple machines: 
 
-My R was giving me all sorts of trouble for about a year, including not being able to install the hydrotools package. I was able to fix it using the following process - it involves removing all packages (except for the base R packages), before installing devtools and finally hydrotools. 
+The following process involves removing all packages (except for the base R packages), before installing devtools and finally hydrotools. 
 
 
 #### Using R version 3.6.1:
