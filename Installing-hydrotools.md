@@ -83,6 +83,7 @@ This approach has been used with success to help eliminate any of the weird erro
 
 Related Issues: 
 - [#229](https://github.com/HARPgroup/hydro-tools/issues/229)
+- [#222](https://github.com/HARPgroup/hydro-tools/issues/222)
 - [#214](https://github.com/HARPgroup/hydro-tools/issues/214)
 
 
