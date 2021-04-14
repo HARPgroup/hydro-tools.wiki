@@ -80,3 +80,6 @@ library("hydrotools")
 ```
 
 This approach has been used with success to help eliminate any of the weird errors and warnings you get during installation - Also make sure you're doing all this directly from your C drive and not a OneDrive folder
+
+Related Issues: 
+#299
