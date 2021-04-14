@@ -1,6 +1,6 @@
 ### The following process has been used successfully on multiple machines: 
 
-The following process involves removing all packages (except for the base R packages), before installing devtools and finally hydrotools. 
+It involves removing all packages (except for the base R packages), before installing devtools and finally hydrotools. 
 
 
 #### Using R version 3.6.1:
