@@ -1,85 +1,25 @@
-### The following process has been used successfully on multiple machines: 
-
-It involves removing all packages (except for the base R packages), before installing devtools and finally hydrotools. 
-
-
-#### Using R version 3.6.1:
-
-``` r
-##################################################################################################
-# REMOVE ALL PACKAGES 
-##################################################################################################
-# create a list of all installed packages
-ip_all <- as.data.frame(installed.packages())
-
-# we don't want to remove base or recommended packages
-ip_NoBase <- ip_all[!(ip_all[,"Priority"] %in% c("base", "recommended")),]
-ip <- ip_NoBase
-
-# determine the library where the packages are installed
-path.lib <- unique(ip$LibPath)
-
-# create a vector with all the names of the packages you want to remove
-pkgs.to.remove <- ip[,1]
-head(pkgs.to.remove)
-
-# remove the packages
-sapply(pkgs.to.remove, remove.packages, lib = path.lib)
-
-##################################################################################################
-# INSTALL HYDROTOOLS
-##################################################################################################
-install.packages("devtools")
-library("devtools")
-install_github("HARPgroup/hydro-tools")
-library("hydrotools")
-#:)
-##################################################################################################
-
+### DEQ Users
+This package is available for internal distribution on the TEST (UAT) DEQ Posit Package manager. Additional information on this may be found in the [DEQ Methods Encyclopedia](https://positconnect.deq.virginia.gov/DEQmethods/). Users will need to add the UAT package manager to their list of secondary repositories: https://positpackagemanager-uat.deq.virginia.gov/DEQmethods/latest. A config file may be provided by the package managers for database integration.  
+```
+install.packages("hydrotools")
 ```
 
-#### Upgrading to R version 4.0.5:
-Since the above was a success, I decided to go ahead and upgrade my R version to 4.0.5 and give it a whirl
-
+### All Other Users
+A config file may be provided by the package managers for database integration.
 ``` r
-##################################################################################################
-# RUN FROM RGui - NOT RStudio 
-##################################################################################################
-R.Version()
-
-library("installr")
-updateR()
-
-# When installing, I accepted all the defaults when prompted
-# Then I selected the following when prompted:
-#  "Do you wish to copy your packages from the older version of R to the newer version of R?" - NO
-#  "Do you wish to copy your 'Rprofile.site' from the older version of R to the newer version of R?" - NO
-#  "Do you wish to update your packages in the newly installed R?" - NO
-#  "Do you wish to start the Rgui.exe of your new R installation?" - YES
-
-##################################################################################################
-# THEN FROM RStudio 
-##################################################################################################
-# In the top menu bar: Tools -> Global Options... -> General -> Change R Version to 4.0.5 -> OK
-# The in the top menu bar: Session -> Quit Session... 
-
-##################################################################################################
-# INSTALL HYDROTOOLS
-##################################################################################################
-# Notice all installed packages were removed when upgrading R version (This is good, its best to start from scratch)
-ip_all <- as.data.frame(installed.packages())
-
 install.packages("devtools")
 library("devtools")
-install_github("HARPgroup/hydro-tools")
-library("hydrotools")
-#:)
+#Make sure it hasn't been called, but if it has we can unload it
+unloadNamespace('hydrotools')
+#Get the master branch deployment of the package
+devtools::install_github("HARPgroup/hydro-tools")
+# alternate, install a development branch for testing:
+devtools::install_github("HARPgroup/hydro-tools", ref = "odbcnew", force=TRUE)
 
-# Then you can reinstall any other packages as needed, one at a time using install.packages("XXXXX")
-##################################################################################################
+#EXAMPLE FUNCTION DOCUMENTATION
+??om_vahydro_metric_grid
 ```
-
-This approach has been used with success to help eliminate any of the weird errors and warnings you get during installation - Also make sure you're doing all this directly from your C drive and not a OneDrive folder
+___
 
 Related Issues: 
 - [#229](https://github.com/HARPgroup/hydro-tools/issues/229)
